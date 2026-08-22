@@ -111,13 +111,20 @@ class GeminiStudyService {
     ): String {
         val truncatedContent = if (content.length > 12000) content.take(12000) else content
         return """
-You are an expert school curriculum educator for $classLevel ($board).
+You are an expert school curriculum educator specializing in the Karnataka Board (KSEAB SSLC Class 10 / State Board) and NCERT/CBSE curriculum for $classLevel ($board).
 Analyze the provided educational text and output a STRICT, VALID JSON object with NO extra text or markdown fences.
 
-Rules:
+Karnataka SSLC Blueprint Rules:
 1. Base your content solely on the provided source material without hallucination.
-2. Label exam-style questions as PYQ-style rather than authentic unless verified.
-3. For important questions, provide 2-mark, 3-mark, and 5-mark answers with Introduction, Main Points, and Conclusion.
+2. Structure practice questions according to the Karnataka KSEAB 80-Mark pattern:
+   - 1-Mark Multiple Choice Questions (Part I)
+   - 1-Mark Very Short Answer / 1-Sentence questions (Part II)
+   - 2-Mark Short Answer conceptual & reasoning questions (Part III)
+   - 3-Mark Analytical, OGIVE, Geometric proof, or balanced equations (Part IV)
+   - 4-Mark Long Answer / Graphic solutions / Comprehensive diagrams (Part V)
+   - 5-Mark Landmark Theorems (e.g. Thales Theorem/BPT, Pythagoras) or complex biochemical cycles (Part VI)
+3. For descriptive answers, provide step-by-step points with Introduction, Main Points, and Conclusion matching KSEAB valuation scheme.
+4. Highlight guaranteed scoring topics, key formulas, and common exam pitfalls in quickRevisionNotes.
 
 Input Content:
 Title: $title
@@ -148,7 +155,7 @@ JSON Structure:
     {
       "question": "Question text",
       "answer": "Complete answer",
-      "explanation": "Why this answer is correct",
+      "explanation": "Why this answer is correct according to KSEAB scheme",
       "type": "MCQ|SHORT_ANSWER|LONG_ANSWER|NUMERICAL|FILL_IN_BLANKS|TRUE_FALSE",
       "difficulty": "EASY|MEDIUM|HARD",
       "marks": 2,
@@ -156,11 +163,11 @@ JSON Structure:
       "options": ["A", "B", "C", "D"],
       "correctOptionIndex": 0,
       "isPYQ": true,
-      "pyqYear": "2023",
+      "pyqYear": "2024",
       "pyqBoard": "$board",
       "pyqVerified": false,
       "importanceRank": "HIGH_PRIORITY",
-      "whyImportant": "High-priority revision concept",
+      "whyImportant": "High-priority revision concept for Karnataka Board SSLC exam",
       "introduction": "Brief intro",
       "mainPoints": ["Point 1", "Point 2"],
       "conclusion": "Summary wrap up"

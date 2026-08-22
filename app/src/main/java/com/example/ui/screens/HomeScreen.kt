@@ -47,6 +47,7 @@ fun HomeScreen(
 
     var showYouTubeDialog by remember { mutableStateOf(false) }
     var showNoteDialog by remember { mutableStateOf(false) }
+    var showBlueprintDialog by remember { mutableStateOf(false) }
 
     // PDF picker launcher
     val pdfPickerLauncher = rememberLauncherForActivityResult(
@@ -76,6 +77,12 @@ fun HomeScreen(
         onSubmit = { title, content, subject ->
             viewModel.processDirectText(title, content, subject)
         }
+    )
+
+    KarnatakaBlueprintDialog(
+        isOpen = showBlueprintDialog,
+        onDismiss = { showBlueprintDialog = false },
+        onStartMockExam = { onNavigateToQuiz(null) }
     )
 
     val currentFocusDoc = documents.firstOrNull()
@@ -225,6 +232,101 @@ fun HomeScreen(
                                     fontSize = 13.sp
                                 ),
                                 color = Slate700
+                            )
+                        }
+                    }
+                }
+            }
+
+            // Karnataka SSLC (KSEAB) Blueprint Card
+            item {
+                Card(
+                    onClick = { showBlueprintDialog = true },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("karnataka_blueprint_banner_card"),
+                    shape = RoundedCornerShape(24.dp),
+                    colors = CardDefaults.cardColors(containerColor = Indigo900),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(18.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Surface(
+                                    shape = CircleShape,
+                                    color = Color.White.copy(alpha = 0.2f),
+                                    modifier = Modifier.size(38.dp)
+                                ) {
+                                    Box(contentAlignment = Alignment.Center) {
+                                        Text("🏛️", fontSize = 18.sp)
+                                    }
+                                }
+                                Column {
+                                    Text(
+                                        text = "Karnataka SSLC (KSEAB)",
+                                        style = MaterialTheme.typography.titleMedium.copy(
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 16.sp,
+                                            color = Color.White
+                                        )
+                                    )
+                                    Text(
+                                        text = "80-Mark Blueprint & Chapter Weightages",
+                                        style = MaterialTheme.typography.bodySmall.copy(
+                                            color = Indigo200,
+                                            fontSize = 12.sp
+                                        )
+                                    )
+                                }
+                            }
+
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = AmberTertiary
+                            ) {
+                                Text(
+                                    text = "BLUEPRINT",
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 10.sp,
+                                        color = Color.White
+                                    )
+                                )
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "Part I to VI Breakdown • Maths, Science, Social",
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = Color.White.copy(alpha = 0.85f),
+                                    fontSize = 11.sp
+                                )
+                            )
+                            Text(
+                                text = "View Details →",
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    color = Amber200,
+                                    fontSize = 12.sp
+                                )
                             )
                         }
                     }

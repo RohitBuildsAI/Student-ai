@@ -163,7 +163,13 @@ fun ProfileScreen(
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text("Educational Board", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold))
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                listOf("Karnataka SSLC", "CBSE", "ICSE", "State Board").forEach { b ->
+                                listOf(
+                                    "Karnataka SSLC (KSEAB)",
+                                    "Karnataka SSLC",
+                                    "CBSE",
+                                    "ICSE",
+                                    "State Board"
+                                ).forEach { b ->
                                     FilterChip(
                                         selected = selectedBoard == b,
                                         onClick = {
@@ -171,6 +177,23 @@ fun ProfileScreen(
                                             isSaved = false
                                         },
                                         label = { Text(b) }
+                                    )
+                                }
+                            }
+                        }
+
+                        // Medium Selection
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text("Instruction Medium", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold))
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                listOf("English", "Kannada", "English & Kannada").forEach { m ->
+                                    FilterChip(
+                                        selected = selectedMedium == m,
+                                        onClick = {
+                                            selectedMedium = m
+                                            isSaved = false
+                                        },
+                                        label = { Text(m) }
                                     )
                                 }
                             }

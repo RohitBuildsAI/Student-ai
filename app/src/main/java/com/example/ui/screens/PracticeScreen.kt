@@ -124,9 +124,9 @@ fun PracticeScreen(
                     val boards = listOf("All", "Karnataka SSLC", "CBSE", "ICSE")
                     items(boards) { b ->
                         FilterChip(
-                            selected = selectedBoard == b,
+                            selected = (selectedBoard == b) || (b == "Karnataka SSLC" && selectedBoard.contains("Karnataka", ignoreCase = true)),
                             onClick = { selectedBoard = b },
-                            label = { Text(b) }
+                            label = { Text(if (b == "Karnataka SSLC") "🏛️ Karnataka SSLC" else b) }
                         )
                     }
                 }
@@ -160,7 +160,7 @@ fun PracticeScreen(
                 Spacer(Modifier.height(6.dp))
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf(0, 1, 2, 3, 5).forEach { m ->
+                    listOf(0, 1, 2, 3, 4, 5).forEach { m ->
                         FilterChip(
                             selected = selectedMarks == m,
                             onClick = { selectedMarks = m },

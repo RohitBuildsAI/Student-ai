@@ -41,6 +41,18 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     private val database = StudyDatabase.getDatabase(application, viewModelScope)
     private val repository = StudyRepository(database.studyDao())
 
+    init {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                DefaultSampleData.sampleDocuments.forEach { database.studyDao().insertDocument(it) }
+                DefaultSampleData.sampleSummaries.forEach { database.studyDao().insertSummary(it) }
+                database.studyDao().insertFlashcards(DefaultSampleData.sampleFlashcards)
+                database.studyDao().insertQuestions(DefaultSampleData.sampleQuestions)
+                DefaultSampleData.sampleWeakTopics.forEach { database.studyDao().insertOrUpdateWeakTopic(it) }
+            } catch (_: Exception) {}
+        }
+    }
+
     val documents = repository.allDocuments.stateIn(
         viewModelScope,
         SharingStarted.WhileSubscribed(5000),
@@ -320,24 +332,39 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
 
     // Interactive Quiz Session
     fun startQuiz(docId: String? = null) {
-        val targetDoc = if (docId != null) {
-            documents.value.find { it.id == docId }
-        } else {
-            documents.value.firstOrNull()
-        }
-
-        if (targetDoc == null) return
-
         viewModelScope.launch {
-            repository.getQuestionsForDocument(targetDoc.id).firstOrNull()?.let { questions ->
-                // Filter questions with MCQ options
-                val mcqs = questions.filter { it.type == QuestionType.MCQ && it.options.isNotEmpty() }
-                val quizQuestions = if (mcqs.isNotEmpty()) mcqs else questions.take(10)
+            if (docId != null) {
+                val targetDoc = documents.value.find { it.id == docId } ?: documents.value.firstOrNull()
+                if (targetDoc == null) return@launch
 
+                repository.getQuestionsForDocument(targetDoc.id).firstOrNull()?.let { questions ->
+                    val mcqs = questions.filter { it.type == QuestionType.MCQ && it.options.isNotEmpty() }
+                    val quizQuestions = if (mcqs.isNotEmpty()) mcqs else questions.take(20)
+
+                    _activeQuiz.value = ActiveQuizState(
+                        documentId = targetDoc.id,
+                        documentTitle = targetDoc.title,
+                        subject = targetDoc.subject,
+                        questions = quizQuestions,
+                        currentIndex = 0,
+                        selectedOptionIndex = null,
+                        isAnswerChecked = false,
+                        correctCount = 0,
+                        userAnswers = mutableMapOf(),
+                        isCompleted = false
+                    )
+                }
+            } else {
+                // Grand All-Subjects Mock Exam (up to 20 MCQs)
+                val allQuestions = repository.allPYQs.firstOrNull() ?: emptyList()
+                val mcqs = allQuestions.filter { it.type == QuestionType.MCQ && it.options.isNotEmpty() }
+                val quizQuestions = if (mcqs.isNotEmpty()) mcqs.shuffled().take(20) else DefaultSampleData.sampleQuestions.filter { it.type == QuestionType.MCQ }
+
+                val firstDoc = documents.value.firstOrNull()
                 _activeQuiz.value = ActiveQuizState(
-                    documentId = targetDoc.id,
-                    documentTitle = targetDoc.title,
-                    subject = targetDoc.subject,
+                    documentId = firstDoc?.id ?: DefaultSampleData.scienceDocId,
+                    documentTitle = "All-India Board Grand Mock Test (20 Questions)",
+                    subject = "Comprehensive (Science, Math, Social)",
                     questions = quizQuestions,
                     currentIndex = 0,
                     selectedOptionIndex = null,

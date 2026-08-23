@@ -15,8 +15,10 @@ val Slate100 = Color(0xFFF1F5F9)
 val Slate50 = Color(0xFFF8FAFC)
 
 // Indigo Accent
+val Indigo200 = Color(0xFFC7D2FE)
 val Indigo600 = Color(0xFF4F46E5)
 val Indigo500 = Color(0xFF6366F1)
+val Indigo700 = Color(0xFF4338CA)
 val Indigo900 = Color(0xFF312E81)
 val Indigo950 = Color(0xFF1E1B4B)
 val Indigo100 = Color(0xFFE0E7FF)
@@ -34,6 +36,7 @@ val Emerald50 = Color(0xFFECFDF5)
 val Emerald100 = Color(0xFFD1FAE5)
 val Emerald200 = Color(0xFFA7F3D0)
 val Emerald600 = Color(0xFF059669)
+val Emerald700 = Color(0xFF047857)
 val Emerald900 = Color(0xFF064E3B)
 
 val Blue50 = Color(0xFFEFF6FF)
@@ -97,5 +100,3 @@ val SurfaceVariantDark = Color(0xFF1E293B)
 val TextPrimaryDark = Color(0xFFF8FAFC)
 val TextSecondaryDark = Color(0xFF94A3B8)
 val OutlineDark = Color(0xFF334155)
-
-
